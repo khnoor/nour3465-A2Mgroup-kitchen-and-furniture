@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>A2M للمطابخ والأثاث الحديث</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm 12mm;
+            background-color: #fcfbfa;
+        }
+        
+        * {
+            box-sizing: border-box;
+            font-family: 'Times New Roman', serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            color: #2c2520;
+            background-color: #fcfbfa;
+            line-height: 1.5;
+            font-size: 11pt;
+            cursor: none; /* إخفاء مؤشر الماوس الافتراضي */
+        }
+
+        /* --- تصميم المؤشر المخصص الجديد --- */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #c5a880;
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.2s, height 0.2s, background-color 0.2s, transform 0.1s ease-out;
+        }
+
+        /* تأثير المؤشر عند الضغط */
+        .custom-cursor.click {
+            transform: translate(-50%, -50%) scale(0.8);
+            background-color: rgba(197, 168, 128, 0.4);
+        }
+
+        /* تأثير المؤشر عند الحوم فوق العناصر القابلة للضغط (الروابط والأزرار) */
+        .custom-cursor.hovered {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(197, 168, 128, 0.2);
+            border-color: #ffffff;
+        }
+
+        /* Header / Banner Styling */
+        .header-banner {
+            background-color: #1e2b22;
+            color: #ffffff;
+            margin: -15mm -12mm 30px -12mm;
+            padding: 45px 12mm;
+            text-align: center;
+            border-bottom: 4px solid #c5a880;
+        }
+
+        .header-banner h1 {
+            margin: 0;
+            font-size: 32pt;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+            letter-spacing: 1px;
+            animation: fadeInUp 1.5s ease-out forwards;
+        }
+
+        .header-banner p {
+            margin: 12px 0 0 0;
+            font-size: 14pt;
+            color: #c5a880;
+            font-weight: bold;
+            opacity: 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 1.5s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h2 {
+            font-size: 15pt;
+            color: #1e2b22;
+            border-bottom: 2px solid #e6dfd5;
+            padding-bottom: 5px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 12pt;
+            color: #5c4a3c;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin: 0 0 12px 0;
+            text-align: justify;
+        }
+
+        .intro-box {
+            background-color: #f4efe8;
+            padding: 15px;
+            border-right: 4px solid #c5a880;
+            margin-bottom: 25px;
+        }
+
+        .features-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0 25px 0;
+        }
+
+        .features-table td {
+            width: 50%;
+            padding: 15px;
+            vertical-align: top;
+            border: 1px solid #e6dfd5;
+            background-color: #ffffff;
+        }
+
+        .features-table .feature-title {
+            font-weight: bold;
+            color: #1e2b22;
+            font-size: 11.5pt;
+            margin-bottom: 5px;
+        }
+
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0 25px 0;
+        }
+
+        .products-table th {
+            background-color: #1e2b22;
+            color: #ffffff;
+            text-align: right;
+            padding: 10px;
+            font-size: 11pt;
+            border: 1px solid #1e2b22;
+        }
+
+        .products-table td {
+            padding: 10px;
+            border: 1px solid #e6dfd5;
+            font-size: 10.5pt;
+        }
+
+        .products-table tr:nth-child(even) {
+            background-color: #f9f7f4;
+        }
+
+        ul, ol {
+            margin: 0 0 15px 0;
+            padding-right: 20px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        /* --- تحسين جودة وتصميم وعرض الصور بشكل فائق الوضوح وكامل --- */
+        .image-gallery {
+            position: relative;
+            max-width: 900px;
+            margin: 30px auto;
+            border: 3px solid #1e2b22;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            background-color: #151c17; /* خلفية داكنة متناسقة تبرز نقاء ألوان الصور وثباتها */
+        }
+
+        .gallery-container {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 550px; /* زيادة الارتفاع لتبدو تفاصيل التصاميم واضحة جداً */
+            object-fit: contain; /* يضمن إظهار كامل الصورة بكل أبعادها وتفاصيلها دون أي قص أو تشويه */
+            flex-shrink: 0;
+            /* كود خاص لزيادة حدة ووضوح تفاصيل الصور ومنع الضبابية عند التقليب */
+            image-rendering: -webkit-optimize-contrast; 
+            image-rendering: crisp-edges;
+            background-color: #151c17;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0 20px;
+            pointer-events: none;
+        }
+
+        .gallery-prev, .gallery-next {
+            background-color: rgba(30, 43, 34, 0.9);
+            color: #ffffff;
+            border: 1px solid #c5a880;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            border-radius: 50%;
+            font-size: 18pt;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            user-select: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .gallery-prev:hover, .gallery-next:hover {
+            background-color: #c5a880;
+            color: #1e2b22;
+            transform: scale(1.15);
+        }
+
+        /* نقاط التوجيه السفلية لمعرفة رقم الصورة والتحكم بها */
+        .gallery-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+        }
+
+        .dot.active {
+            background-color: #c5a880;
+            transform: scale(1.4);
+            box-shadow: 0 0 8px #c5a880;
+        }
+
+        /* --- قسم التواصل البارز --- */
+        .contact-info {
+            background-color: #1e2b22;
+            color: #ffffff;
+            padding: 25px;
+            margin-top: 35px;
+            border-radius: 6px;
+            border-top: 4px solid #c5a880;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #c5a880;
+            color: #1e2b22;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 11.5pt;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            cursor: none;
+        }
+
+        .contact-btn:hover {
+            background-color: #ffffff;
+            color: #1e2b22;
+            transform: translateY(-2px);
+        }
+
+        .contact-meta {
+            grid-column: span 2;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 10.5pt;
+            text-align: center;
+            border: 1px dashed rgba(197, 168, 128, 0.3);
+        }
+
+        .footer-accent {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid #e6dfd5;
+            font-size: 9.5pt;
+            color: #7a6e65;
+        }
+    </style>
+</head>
+<body>
+<link rel="canonical" href="https://a2m.com">
+    <a href="https://a2m.com" target="_blank" class="contact-btn clickable">
+    🌐 الدخول إلى موقع A2M
+</a>
+<a href="http://localhost:5000" target="_blank">
+    فتح الموقع
+</a>
+<a href="https://localhost:7043" target="_blank">
+    فتح موقع A2M
+</a>
+<domain> ="https://localhost:7043"=<a2m1 class="html"></a2m1></domain>
+    <div class="custom-cursor" id="cursor"></div>
+
+    <div class="header-banner">
+        <h1>A2M للمطابخ والأثاث الحديث</h1>
+        <p>نصنع فخامة منزلك بدقة متناهية وجاذبية عصرية</p>
+    </div>
+
+    <div class="intro-box">
+        <strong>مرحباً بكم في شركة A2M للحلول السكنية المتكاملة.</strong><br>
+        نحن متخصصون في تصميم وتصنيع أرقى أنواع المطابخ العصرية والأثاث المنزلي المبتكر الذي يجمع بين جمال التصميم وعملية الاستخدام اليومي. نسعى دائماً لتقديم حلول ذكية تناسب المساحات المختلفة مع الالتزام بأعلى معايير الجودة العالمية.
+    </div>
+
+    <h2>لماذا تختار A2M؟</h2>
+    <table class="features-table">
+        <tr>
+            <td>
+                <div class="feature-title">✨ خامات مقاومة وعالية الجودة</div>
+                <p>نستخدم أفضل أنواع الأخشاب المعالجة (hpl conter،highglossy،البوليباك،جلوسماكس برو، والبوليلاك) المقاومة للرطوبة، الحرارة، والخدوش لضمان استدامة مطبخك وأثاثك لسنوات طويلة.</p>
+            </td>
+            <td>
+                <div class="feature-title">📐 استغلال ذكي للمساحات</div>
+                <p>نقدم تصاميم مبتكرة وخزائن داخلية ذكية ومخفية تضمن لك استغلال كل سنتيمتر في المطبخ أو الغرفة بشكل عملي ومريح.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="feature-title">🛠️ تنفيذ وتصميم ثلاثي الأبعاد (3D)</div>
+                <p>نوفر لعملائنا ميزة رؤية التصميم كاملاً وبأدق التفاصيل والألوان قبل البدء في عملية التصنيع الفعلي من خلال أحدث برامج الهندسة والتصميم.</p>
+            </td>
+            <td>
+                <div class="feature-title">🤝 ضمان وصيانة حقيقية</div>
+                <p>ثقتنا في جودة منتجاتنا تجعلنا نقدم خدمات ما بعد البيع متميزة تشمل الضمان الطويل والصيانة الدورية لجميع الوحدات والإكسسوارات.</p>
+            </td>
+        </tr>
+    </table>
+
+    <h2>خطوط إنتاجنا والخدمات المتاحة</h2>
+    
+    <h3>1. المطابخ الحديثة (Modern & Classic Kitchens)</h3>
+    <p>نوفر تشكيلة واسعة من المطابخ التي تناسب كافة الأذواق:</p>
+    <ul>
+        <li><strong>المطابخ الإيطالية والأوروبية الحديثة:</strong> تتميز بالأسطح الملساء والخطوط البسيطة والاعتماد على الألوان الهادئة أو الجريئة اللامعة والمطفية (Matt).</li>
+        <li><strong>المطابخ الكلاسيكية الدافئة:</strong> ندمج فيها أصالة الخشب الطبيعي المحفور مع التقنيات والآليات الحديثة للأدراج والخزائن.</li>
+    </ul>
+
+    <h3>2. الأثاث المنزلي والمكتبي المتكامل</h3>
+    <p>نصمم وننفذ قطع الأثاث التي تضفي لمسة فنية فريدة على غرف منزلك:</p>
+    <ul>
+        <li>غرف النوم الرئيسية وغرف الأطفال بتصاميم ذكية مدمجة.</li>
+        <li>طاولات الطعام الحديثة ووحدات التلفاز المبتكرة.</li>
+        <li>الدريسنج روم (Dressing Room) المقسمة هندسياً لتستوعب كافة احتياجاتك.</li>
+    </ul>
+
+    <h2>كتالوج المنتجات ونوعية الخامات</h2>
+    <table class="products-table">
+        <thead>
+            <tr>
+                <th>نوع المنتج / الوحدة</th>
+                <th>الخامات المستخدمة</th>
+                <th>المميزات الأساسية</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>مطابخ اتش بي ال (hpl counter)</td>
+                <td>أخشاب counter مغطاة بطبقة كونتر نقي</td>
+                <td>قوي جدا،مقاوم للرطوبة،عمره طويل</td>
+            </tr>
+            <tr>
+                <td>مطابخ بوليلاك (Polylac)</td>
+                <td>طبقات حماية متطورة مقاومة للحرارة</td>
+                <td>مقاومة فائقة للخدش والحرارة العالية، ألوان مطفية جذابة</td>
+            </tr>
+            <tr>
+                <td>خزائن الملابس (Dressing Room)</td>
+                <td>أخشاب كونتر قوية مع قشرة طبيعية </td>
+                <td>تقسيمات داخلية مرنة، إضاءات LED مخفية، إكسسوارات هيدروليك</td>
+            </tr>
+            <tr>
+                <td>طاولات ووحدات معيشة</td>
+                <td>خشب طبيعي (زان/آرو) مدمج مع المعدن أو الرخام</td>
+                <td>متانة عالية، تصميمات "المودرن" و"الرستيك" الحديثة</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>خطوات العمل معنا</h2>
+    <ol>
+        <li><strong>رفع المقاسات المعاينه:</strong> يقوم فريقنا الفني بزيارة الموقع لرفع المقاسات بدقة وفحص طبيعة الجدران والمساحة.</li>
+        <li><strong>جلسة التصميم والـ 3D:</strong> نجلس معك لاختيار الألوان، الماتريال، وتوزيع الأجهزة ونعرض عليك التصميم ثلاثي الأبعاد لتعديله حتى يطابق خيالك.</li>
+        <li><strong>التصنيع في مصانعنا:</strong> يتم تنفيذ التصميم باستخدام أحدث الماكينات لضمان دقة التقصيص والتقفيل الحراري للحواف (PVC).</li>
+        <li><strong>التوصيل والتركيب:</strong> يتم نقل المنتج بعناية وتركيبه بواسطة مهندسين وفنيين محترفين لضمان تسليم "مفتاح" بأعلى جودة.</li>
+    </ol>
+
+    <h2>أحدث أعمالنا وتصاميمنا الفاخرة</h2>
+    <div class="image-gallery">
+        <div class="gallery-container">
+            <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1600&q=100" alt="مطبخ مودرن فاخر وعالي الجودة" class="gallery-image">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=100" alt="تصميم مطبخ حديث بإضاءة مميزة وجودة فائقة" class="gallery-image">
+            <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=100" alt="غرفة نوم بتصميم ذكي وجودة وضوح ممتازة" class="gallery-image">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=100" alt="غرفة معيشة ودريسنج روم حديث بالكامل" class="gallery-image">
+        </div>
+        <div class="gallery-nav">
+            <span class="gallery-prev clickable">&#10094;</span>
+            <span class="gallery-next clickable">&#10095;</span>
+        </div>
+        <div class="gallery-dots">
+            <span class="dot active" onclick="jumpToImage(0)"></span>
+            <span class="dot" onclick="jumpToImage(1)"></span>
+            <span class="dot" onclick="jumpToImage(2)"></span>
+            <span class="dot" onclick="jumpToImage(3)"></span>
+        </div>
+    </div>
+
+    <div class="contact-info">
+        <h3 style="color: #c5a880; margin-top: 0; text-align: center; font-size: 15pt;">📞 تواصل معنا الآن وابدأ بتصميم بيت أحلامك</h3>
+        <p style="text-align: center; color: #e6dfd5;">اضغط مباشرة على أي زر بالأسفل للتواصل السريع والمباشر معنا:</p>
+        
+        <div class="contact-grid">
+            <a href="https://wa.me/201221007332" class="contact-btn clickable">
+                📱 الهاتف : 01221007332
+            </a>
+            <a href="https://wa.me/201144040136" class="contact-btn clickable">
+                📱 الهاتف والواتساب: 01144040136
+            </a>
+            <a href="mailto:info@a2m-furniture.com" class="contact-btn clickable">
+                ✉️ البريد الإلكتروني: info@a2m-furniture.com
+            </a>
+            
+            
+            <div class="contact-meta">
+                📍 <strong>العنوان:</strong> المحور المركزي، قسم أول 6 أكتوبر، محافظة الجيزة، أسفل تشك تشيكن (الحصري) 105 / المنطقة الصناعية: القاهرة - جسر السويس - شارع الحجاز.
+                <br><br>
+                ⏰ <strong>مواعيد العمل الجديدة:</strong> يومياً من الساعة 12:00 صباحاً وحتى الساعة 11:00 مساءً (ما عدا يوم الجمعة).
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-accent">
+        جميع الحقوق محفوظة © 2026 لشركة A2M للمطابخ والأثاث الحديث
+    </div>
+    <h1><marquee behavior="scroll" direction="right" scrollamount="5">A2M للمطابخ والأثاث الحديث</marquee></h1>
+
+    <script>
+        const cursor = document.getElementById('cursor');
+
+        // حركة المؤشر في جميع الاتجاهات بشكل دقيق ومحاذٍ للماوس
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // تأثير النبضة عند الضغط
+        document.addEventListener('mousedown', () => {
+            cursor.classList.add('click');
+        });
+        document.addEventListener('mouseup', () => {
+            cursor.classList.remove('click');
+        });
+
+        // تفاعل المؤشر المخصص مع الأزرار وعناصر التقليب
+        const clickables = document.querySelectorAll('.clickable, .dot, .gallery-prev, .gallery-next');
+        clickables.forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                cursor.classList.add('hovered');
+            });
+            element.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hovered');
+            });
+        });
+
+        // نظام تقليب وتوجيه الصور المتوافق تماماً مع اتجاه الـ RTL للموقع
+        const galleryContainer = document.querySelector('.gallery-container');
+        const galleryPrev = document.querySelector('.gallery-prev');
+        const galleryNext = document.querySelector('.gallery-next');
+        const images = document.querySelectorAll('.gallery-image');
+        const dots = document.querySelectorAll('.dot');
+        let currentImageIndex = 0;
+
+        function updateDots() {
+            dots.forEach((dot, index) => {
+                if (index === currentImageIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function showImage(index) {
+            // التحويل في اتجاه اليمين لتفادي أي تشويه أو تداخل في الواجهات باللغة العربية
+            galleryContainer.style.transform = `translateX(${index * 100}%)`;
+            currentImageIndex = index;
+            updateDots();
+        }
+
+        galleryPrev.addEventListener('click', () => {
+            let index = (currentImageIndex - 1 + images.length) % images.length;
+            showImage(index);
+        });
+
+        galleryNext.addEventListener('click', () => {
+            let index = (currentImageIndex + 1) % images.length;
+            showImage(index);
+        });
+
+        function jumpToImage(index) {
+            showImage(index);
+        }
+        
+        // ضبط المشهد الافتراضي على الصورة الأولى عند بدء تشغيل الصفحة
+        showImage(0);
+    </script>
+</body>
+</html>
